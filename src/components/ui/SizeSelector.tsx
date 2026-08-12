@@ -7,19 +7,21 @@ interface SizeSelectorProps {
 }
 
 export default function SizeSelector({ sizes, selected, onSelect }: SizeSelectorProps) {
+  const isBeltSize = sizes.some((s) => /^\d{2,3}$/.test(s));
+
   return (
     <div className="flex flex-wrap gap-2">
       {sizes.map((size) => (
         <button
           key={size}
           onClick={() => onSelect(size)}
-          className={`min-w-[44px] h-10 px-3 border rounded text-sm font-medium transition-all duration-150 ${
+          className={`h-10 px-3.5 border text-[11px] font-bold tracking-[0.08em] uppercase transition-all duration-150 ${
             selected === size
-              ? "bg-gray-900 text-white border-gray-900"
-              : "bg-white text-gray-700 border-gray-300 hover:border-gray-900"
+              ? "bg-[#1A1410] text-white border-[#1A1410]"
+              : "bg-white text-[#8A7A6A] border-[#E5DDD0] hover:border-[#1A1410] hover:text-[#1A1410]"
           }`}
         >
-          {size}
+          {isBeltSize ? `${size} cm` : size}
         </button>
       ))}
     </div>

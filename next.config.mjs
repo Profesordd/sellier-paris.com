@@ -3,11 +3,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "monra-france.com",
-        pathname: "/wp-content/uploads/**",
-      },
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "sellier-paris.com" },
     ],
   },
 };

@@ -1,17 +1,11 @@
-export interface ProductDetails {
-  coupe: string;
-  matiere: string;
-  elasticite: string;
-  fermeture: string;
-  longueur: string;
-  epaisseur: string;
-}
+export type ProductDetails = Record<string, string>;
 
 export interface Product {
   slug: string;
   name: string;
   price: number;
   category: string;
+  collection: string;
   badge: string | null;
   sizes: string[];
   images: string[];

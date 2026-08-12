@@ -1,49 +1,42 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Mail } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-gray-200 mt-16">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <footer className="bg-[#1A1410] text-white mt-0">
+      <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Col 1 – Brand */}
           <div>
-            <Link href="/" className="inline-block mb-3">
-              <Image src="/logo.webp" alt="Monra France" width={120} height={36} className="h-9 w-auto object-contain" />
+            <Link href="/" className="inline-block mb-4">
+              <span className="text-[13px] font-black tracking-[0.3em] uppercase text-white">
+                Sellier Paris
+              </span>
             </Link>
-            <p className="text-gray-500 text-sm leading-relaxed mb-5">
-              Street luxury parisien. Jeans homme tendance, livrés rapidement en France.
+            <p className="text-white/50 text-sm leading-relaxed mb-6 max-w-xs">
+              Maroquinerie française d'exception. Cuir pleine fleur, fabrication artisanale, pièces pensées pour durer une vie.
             </p>
             <div className="flex items-center gap-2">
               {["VISA", "MC", "CB"].map((c) => (
-                <span
-                  key={c}
-                  className="border border-gray-200 text-gray-500 text-[10px] font-bold px-2 py-1 rounded"
-                >
+                <span key={c} className="border border-white/20 text-white/50 text-[10px] font-bold px-2 py-1">
                   {c}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Col 2 – Liens légaux */}
+          {/* Col 2 – Collections */}
           <div>
-            <p className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-4">
-              Informations
-            </p>
-            <ul className="space-y-2">
+            <p className="text-[10px] font-bold text-white/40 uppercase tracking-[0.25em] mb-5">Collections</p>
+            <ul className="space-y-3">
               {[
-                { href: "/cgv", label: "Conditions générales de vente" },
-                { href: "/mentions-legales", label: "Mentions légales" },
-                { href: "/politique-de-confidentialite", label: "Politique de confidentialité" },
-                { href: "/politique-de-retour", label: "Politique de retour" },
+                { href: "/boutique?collection=ceintures", label: "Ceintures" },
+                { href: "/boutique?collection=sacs", label: "Sacs" },
+                { href: "/boutique?collection=petite-maroquinerie", label: "Petite Maroquinerie" },
+                { href: "/boutique", label: "Toute la boutique" },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-gray-500 hover:text-gray-900 text-sm transition-colors"
-                  >
+                  <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors tracking-wide">
                     {l.label}
                   </Link>
                 </li>
@@ -51,34 +44,37 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3 – Contact */}
+          {/* Col 3 – Infos & Contact */}
           <div>
-            <p className="text-xs font-bold text-gray-900 uppercase tracking-widest mb-4">
-              Contact & Aide
-            </p>
-            <div className="flex items-center gap-2 text-gray-500 text-sm mb-2">
-              <Mail size={14} />
-              <a
-                href="mailto:contact@monra-france.com"
-                className="hover:text-gray-900 transition-colors"
-              >
-                contact@monra-france.com
+            <p className="text-[10px] font-bold text-white/40 uppercase tracking-[0.25em] mb-5">Informations</p>
+            <ul className="space-y-3 mb-6">
+              {[
+                { href: "/cgv", label: "Conditions générales de vente" },
+                { href: "/mentions-legales", label: "Mentions légales" },
+                { href: "/politique-de-confidentialite", label: "Politique de confidentialité" },
+                { href: "/politique-de-retour", label: "Politique de retour" },
+                { href: "/suivre-commande", label: "Suivi de commande" },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-white/60 hover:text-white text-sm transition-colors tracking-wide">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-center gap-2 text-white/50 text-sm">
+              <Mail size={13} />
+              <a href="mailto:contact@sellier-paris.com" className="hover:text-white transition-colors">
+                contact@sellier-paris.com
               </a>
             </div>
-            <p className="text-gray-400 text-sm mb-4">Service client 7j/7</p>
-            <Link
-              href="/contact"
-              className="inline-block bg-gray-900 text-white text-xs font-semibold px-5 py-2.5 rounded hover:bg-gray-700 transition-colors"
-            >
-              Nous contacter
-            </Link>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-gray-100 py-4 px-4">
-        <p className="text-center text-gray-400 text-xs">
-          © 2025 Monra France — Tous droits réservés
+      <div className="border-t border-white/10 py-5 px-6">
+        <p className="text-center text-white/30 text-xs tracking-[0.1em]">
+          © 2025 Sellier Paris — Tous droits réservés
         </p>
       </div>
     </footer>

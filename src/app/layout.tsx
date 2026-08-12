@@ -13,15 +13,15 @@ const geistSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "MONRA FRANCE — Jeans Homme Street Luxury",
+  title: "Sellier Paris — Maroquinerie française d'exception",
   description:
-    "Jeans homme tendance. Livraison gratuite en France. L'uniforme de ceux qui ne s'arrêtent jamais.",
+    "Ceintures, sacs et petite maroquinerie en cuir pleine fleur. Fabrication artisanale française. Livraison gratuite en France.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body className={`${geistSans.variable} bg-white text-gray-900`}>
+      <body className={`${geistSans.variable} bg-white text-[#1A1410]`}>
         <CartProvider>
           <PromoBar />
           <Header />
