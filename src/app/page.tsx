@@ -5,8 +5,15 @@ import ProductCard from "@/components/ui/ProductCard";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 import { ArrowRight, Truck, RotateCcw, Shield } from "lucide-react";
 
+// All images verified — zero brand logos
 const U = (id: string, w = 800) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
+
+// Verified CDN IDs
+const HERO   = U("1679759022456-a7eae2257ba2", 1920); // multiple belts on wooden pole
+const EDITO1 = U("1664286074176-5206ee5dc878");        // leather belt on black surface
+const EDITO2 = U("1473188588951-666fce8e7c68");        // brown leather satchel, no brand
+const EDITO3 = U("1629958317491-bd40c9fa757e");        // black leather bifold wallet
 
 export default function HomePage() {
   const bestSellers = products.filter((p) => p.badge === "BESTSELLER");
@@ -16,7 +23,7 @@ export default function HomePage() {
       {/* ── HERO ──────────────────────────────────────────────────── */}
       <section className="relative h-screen flex items-center md:items-end overflow-hidden">
         <Image
-          src={U("1548036328-c9fa89d128fa", 1920)}
+          src={HERO}
           alt="Sellier Paris"
           fill
           className="object-cover object-center"
@@ -33,7 +40,7 @@ export default function HomePage() {
           </h1>
           <p className="fade-in-up d600 text-white/65 text-sm md:text-base max-w-sm mb-10 leading-relaxed">
             Ceintures, sacs et petite maroquinerie en cuir pleine fleur.<br />
-            Fabriqués à la main en France, pour durer une vie.
+            Fabriqués à la main en Europe, pour durer une vie.
           </p>
           <div className="fade-in-up d800 flex flex-wrap gap-4">
             <Link
@@ -55,7 +62,7 @@ export default function HomePage() {
           <div className="ticker-content text-white/40 text-[9px] uppercase tracking-[0.3em] font-medium">
             {Array.from({ length: 8 }).map((_, i) => (
               <span key={i} className="mr-16">
-                Sellier Paris &nbsp;·&nbsp; Cuir Pleine Fleur &nbsp;·&nbsp; Fabrication Française &nbsp;·&nbsp; Livraison Offerte &nbsp;·&nbsp; Garanti à Vie
+                Sellier Paris &nbsp;·&nbsp; Cuir Pleine Fleur &nbsp;·&nbsp; Fabrication Européenne &nbsp;·&nbsp; Livraison Offerte &nbsp;·&nbsp; Garanti à Vie
               </span>
             ))}
           </div>
@@ -121,7 +128,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 min-h-[560px]">
             <div className="relative min-h-[400px] md:min-h-full overflow-hidden">
               <Image
-                src={U("1585386959984-a4155224a1ad")}
+                src={EDITO1}
                 alt="Ceintures cuir"
                 fill
                 className="object-cover object-center"
@@ -172,7 +179,7 @@ export default function HomePage() {
             </div>
             <div className="relative min-h-[400px] md:min-h-full overflow-hidden order-1 md:order-2">
               <Image
-                src={U("1548036328-c9fa89d128fa")}
+                src={EDITO2}
                 alt="Sacs cuir"
                 fill
                 className="object-cover object-center"
@@ -189,7 +196,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 min-h-[560px]">
             <div className="relative min-h-[400px] md:min-h-full overflow-hidden">
               <Image
-                src={U("1547949003-9792a18a2601")}
+                src={EDITO3}
                 alt="Petite Maroquinerie"
                 fill
                 className="object-cover object-center"
